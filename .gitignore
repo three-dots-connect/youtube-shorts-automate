@@ -1,0 +1,39 @@
+# --- Secrets / local config ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Runtime data ---
+storage/
+bin/ffmpeg
+bin/ffprobe
+bin/*.tar.xz
+*.db
+*.db-wal
+*.db-shm
+
+# --- Media artefacts ---
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.srt
+*.ass
+*.wav
+*.mp3
+*.m4a
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/

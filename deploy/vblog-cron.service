@@ -1,0 +1,9 @@
+[Unit]
+Description=Shorts Agent scheduled maintenance (requeue stale jobs, purge old artifacts)
+
+[Service]
+Type=oneshot
+User=%i
+WorkingDirectory=/opt/vblog
+EnvironmentFile=/opt/vblog/.env
+ExecStart=/opt/vblog/.venv/bin/python scripts/cron.py --local

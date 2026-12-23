@@ -1,0 +1,21 @@
+[Unit]
+Description=Shorts Agent dashboard (Streamlit)
+After=network-online.target vblog-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/vblog
+EnvironmentFile=/opt/vblog/.env
+ExecStart=/opt/vblog/.venv/bin/streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/vblog/storage
+
+[Install]
+WantedBy=multi-user.target

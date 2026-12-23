@@ -1,0 +1,25 @@
+# --- Web / API ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# --- Config / validation ---
+pydantic==2.10.5
+pydantic-settings==2.7.1
+
+# --- HTTP client (Groq REST API) ---
+httpx==0.28.1
+
+# --- Video acquisition ---
+yt-dlp==2026.12.12
+
+# --- Speaker-aware framing (optional, degrades to center crop) ---
+opencv-python-headless==4.10.0.84
+numpy==2.2.1
+
+# --- Text-to-speech for generated clips (free, keyless fallback) ---
+edge-tts==7.2.3
+
+# --- Dashboard ---
+streamlit==1.41.1
+pandas==2.2.3

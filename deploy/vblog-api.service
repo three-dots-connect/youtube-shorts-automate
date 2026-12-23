@@ -1,0 +1,22 @@
+[Unit]
+Description=Shorts Agent API (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/vblog
+EnvironmentFile=/opt/vblog/.env
+ExecStart=/opt/vblog/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/vblog/storage
+
+[Install]
+WantedBy=multi-user.target

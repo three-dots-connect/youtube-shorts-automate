@@ -1,0 +1,24 @@
+[Unit]
+Description=Shorts Agent worker (job queue consumer)
+After=network-online.target vblog-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/vblog
+EnvironmentFile=/opt/vblog/.env
+ExecStart=/opt/vblog/.venv/bin/python -m app.worker --poll-interval 5
+Restart=always
+RestartSec=10
+# Only one worker per machine may consume the queue unless you shard by WORKER_ID.
+KillSignal=SIGTERM
+TimeoutStopSec=120
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/vblog/storage
+
+[Install]
+WantedBy=multi-user.target
